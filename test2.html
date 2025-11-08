@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Народы России - Интерактивная карта</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e6f7ff 0%, #b3e0ff 100%);
+            color: #003366;
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 87, 146, 0.15);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0077be 0%, #005a8c 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .text-block {
+            margin-bottom: 40px;
+        }
+
+        .text-block h2 {
+            color: #005a8c;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #b3e0ff;
+            padding-bottom: 10px;
+        }
+
+        .text-block p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .image-inline {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .image-inline img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 87, 146, 0.2);
+            border: 3px solid #b3e0ff;
+        }
+
+        .image-caption {
+            font-style: italic;
+            color: #005a8c;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        .image-left {
+            float: left;
+            margin: 15px 25px 15px 0;
+            max-width: 45%;
+        }
+
+        .image-right {
+            float: right;
+            margin: 15px 0 15px 25px;
+            max-width: 45%;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #b3e0ff 0%, #b3e0ff 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.3em;
+            background-position: 0 88%;
+            padding: 0 2px;
+        }
+
+        .quote {
+            background: #f0f8ff;
+            border-left: 5px solid #0077be;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #005a8c 0%, #003366 100%);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .image-left, .image-right {
+                float: none;
+                margin: 20px auto;
+                max-width: 100%;
+                display: block;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Красноярский край</h1>
+            <p>Исследуйте народы России</p>
+        </header>
+
+        <div class="content">
+            <div class="text-block">
+                <h2>Волшебство голубого неба</h2>
+                <p>Голубое небо — это одно из самых привычных, но в то же время удивительных явлений природы. <span class="highlight">Цвет неба обусловлен рассеянием солнечного света в атмосфере Земли</span>. Коротковолновая часть спектра (синие и голубые лучи) рассеивается значительно сильнее, чем длинноволновая (красные лучи).</p>
+                
+                <div class="image-inline">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Голубое небо с облаками">
+                    <div class="image-caption">Безоблачное голубое небо — символ ясного дня</div>
+                </div>
+                
+                <p>Интенсивность голубого цвета неба зависит от многих факторов: времени суток, географической широты, влажности воздуха, наличия примесей. На рассвете и закате небо окрашивается в теплые тона благодаря тому, что солнечные лучи проходят через более толстый слой атмосферы.</p>
+            </div>
+
+            <div class="text-block clearfix">
+                <h2>Тайны океанских глубин</h2>
+                <div class="image-left">
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Синий океан">
+                    <div class="image-caption">Синие воды океана скрывают множество тайн</div>
+                </div>
+                
+                <p>Синий цвет океанской воды — это результат поглощения и рассеяния солнечного света. Вода поглощает красную часть спектра, а синяя — отражается. Чем чище вода, тем более глубокий синий цвет мы наблюдаем.</p>
+                
+                <p>В прибрежных зонах вода часто имеет бирюзовый оттенок из-за присутствия взвешенных частиц и микроорганизмов. <span class="highlight">Фитопланктон, содержащий хлорофилл, поглощает синие и красные волны, отражая зеленые</span>, что и создает знаменитые бирюзовые воды тропических морей.</p>
+                
+                <div class="quote">
+                    "Море — это вечное движение и любовь, вечная жизнь." — Жюль Верн
+                </div>
+                
+                <p>Глубоководные зоны океана окрашены в темно-синие, почти черные тона, так как солнечный свет практически не достигает этих глубин. Лишь некоторые морские обитатели способны производить собственный свет в этих кромешных условиях.</p>
+            </div>
+
+            <div class="text-block clearfix">
+                <h2>Озера и реки в синих тонах</h2>
+                <p>Пресноводные водоемы также демонстрируют разнообразие синих оттенков. Цвет озера зависит от его глубины, состава воды, окружающего ландшафта и даже времени года.</p>
+                
+                <div class="image-right">
+                    <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Горное озеро">
+                    <div class="image-caption">Кристально чистая вода горного озера</div>
+                </div>
+                
+                <p>Ледниковые озера часто имеют интенсивный бирюзовый цвет из-за наличия в воде так называемой "ледниковой муки" — мельчайших частиц горных пород, которые отражают свет особым образом.</p>
+                
+                <p>Реки могут менять свой цвет в зависимости от сезона. Весной, во время паводка, вода становится мутной и приобретает коричневатый оттенок из-за взвешенных частиц грунта. Летом же, когда течение замедляется, многие реки становятся прозрачными и приобретают голубоватый оттенок.</p>
+                
+                <p>Озера в карстовых районах часто поражают своей невероятной прозрачностью и глубоким синим цветом. Это связано с тем, что вода в них фильтруется через известняковые породы, которые задерживают взвешенные частицы.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>Ледники и айсберги</h2>
+                <p>Ледники и айсберги — это не просто белые глыбы льда. Они могут демонстрировать удивительную палитру синих оттенков. <span class="highlight">Синий цвет льда объясняется тем, что он поглощает красную часть спектра и отражает синюю</span>.</p>
+                
+                <div class="image-inline">
+                    <img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Ледник">
+                    <div class="image-caption">Ледник с характерными синими прожилками</div>
+                </div>
+                
+                <p>Чем старше и плотнее лед, тем более интенсивный синий цвет он приобретает. Это связано с тем, что в таком льду практически нет пузырьков воздуха, которые рассеивают свет во всех направлениях, создавая белый цвет.</p>
+                
+                <iframe width="110" height="200" src="https://www.myinstants.com/instant/podlaia-evreiskaia-muzyka-78938/embed/" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Исследование голубых оттенков в природе. Все права защищены.</p>
+        </footer>
+    </div>
+</body>
+</html>

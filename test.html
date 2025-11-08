@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авто-слайдер с фото и текстом</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .slider-container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.8s ease-in-out;
+            height: 500px;
+        }
+
+        .slide {
+            min-width: 100%;
+            display: flex;
+            background: white;
+        }
+
+        .slide-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .slide:hover .slide-image img {
+            transform: scale(1.05);
+        }
+
+        .slide-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .slide-subtitle {
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .slide-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .slide-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .slide-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .slide-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: #333;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border: none;
+        }
+
+        .slider-arrow:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-arrow.prev {
+            left: 20px;
+        }
+
+        .slider-arrow.next {
+            right: 20px;
+        }
+
+        .auto-play-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .auto-play-indicator .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .slide {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .slider {
+                height: auto;
+            }
+
+            .slide-image {
+                height: 300px;
+            }
+
+            .slide-content {
+                padding: 30px 20px;
+            }
+
+            .slide-title {
+                font-size: 2em;
+            }
+
+            .auto-play-indicator {
+                top: 10px;
+                right: 10px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <!-- Индикатор автопрокрутки -->
+        <div class="auto-play-indicator">
+            <div class="dot"></div>
+            Автопрокрутка
+        </div>
+
+        <div class="slider">
+            <!-- Слайд 1 -->
+            <div class="slide">
+                <div class="slide-image">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Горный пейзаж">
+                </div>
+                <div class="slide-content">
+                    <div class="slide-subtitle">Приключения</div>
+                    <h2 class="slide-title">Откройте для себя красоту природы</h2>
+                    <p class="slide-text">Исследуйте самые живописные уголки нашей планеты. От заснеженных вершин до тропических лесов - мир полон удивительных мест, которые ждут своего открытия.</p>
+                    <button class="slide-button">Узнать больше</button>
+                </div>
+            </div>
+
+            <!-- Слайд 2 -->
+            <div class="slide">
+                <div class="slide-image">
+                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b" alt="Городской пейзаж">
+                </div>
+                <div class="slide-content">
+                    <div class="slide-subtitle">Архитектура</div>
+                    <h2 class="slide-title">Современные мегаполисы</h2>
+                    <p class="slide-text">Погрузитесь в ритм больших городов. Современная архитектура сочетается с историческими памятниками, создавая уникальную атмосферу прогресса и традиций.</p>
+                    <button class="slide-button">Исследовать</button>
+                </div>
+            </div>
+
+            <!-- Слайд 3 -->
+            <div class="slide">
+                <div class="slide-image">
+                    <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000" alt="Пляж">
+                </div>
+                <div class="slide-content">
+                    <div class="slide-subtitle">Отдых</div>
+                    <h2 class="slide-title">Идеальные пляжи для релаксации</h2>
+                    <p class="slide-text">Найдите свой идеальный отдых на берегу океана. Белоснежные пески, кристально чистая вода и ласковое солнце создают идеальные условия для восстановления сил.</p>
+                    <button class="slide-button">Забронировать</button>
+                </div>
+            </div>
+
+            <!-- Слайд 4 -->
+            <div class="slide">
+                <div class="slide-image">
+                    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Лес">
+                </div>
+                <div class="slide-content">
+                    <div class="slide-subtitle">Экология</div>
+                    <h2 class="slide-title">Забота о природе</h2>
+                    <p class="slide-text">Сохраним красоту нашей планеты для будущих поколений. Узнайте о современных экологических инициативах и как вы можете помочь.</p>
+                    <button class="slide-button">Присоединиться</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Стрелки управления -->
+        <button class="slider-arrow prev">❮</button>
+        <button class="slider-arrow next">❯</button>
+
+        <!-- Точки навигации -->
+        <div class="slider-controls">
+            <div class="slider-dot active"></div>
+            <div class="slider-dot"></div>
+            <div class="slider-dot"></div>
+            <div class="slider-dot"></div>
+        </div>
+    </div>
+
+    <script>
+        class AutoSlider {
+            constructor(container) {
+                this.container = container;
+                this.slider = container.querySelector('.slider');
+                this.slides = container.querySelectorAll('.slide');
+                this.dots = container.querySelectorAll('.slider-dot');
+                this.prevBtn = container.querySelector('.slider-arrow.prev');
+                this.nextBtn = container.querySelector('.slider-arrow.next');
+                this.autoPlayIndicator = container.querySelector('.auto-play-indicator');
+                
+                this.currentSlide = 0;
+                this.slideCount = this.slides.length;
+                this.autoPlayInterval = null;
+                this.autoPlayDelay = 4000; // 4 секунды между слайдами
+                this.isAutoPlaying = true;
+                
+                this.init();
+            }
+            
+            init() {
+                // Обработчики событий
+                this.prevBtn.addEventListener('click', () => {
+                    this.stopAutoPlay();
+                    this.prev();
+                    this.restartAutoPlay();
+                });
+                
+                this.nextBtn.addEventListener('click', () => {
+                    this.stopAutoPlay();
+                    this.next();
+                    this.restartAutoPlay();
+                });
+                
+                // Обработчики для точек
+                this.dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        this.stopAutoPlay();
+                        this.goToSlide(index);
+                        this.restartAutoPlay();
+                    });
+                });
+                
+                // Автопрокрутка
+                this.startAutoPlay();
+                
+                // Пауза при наведении
+                this.container.addEventListener('mouseenter', () => {
+                    this.stopAutoPlay();
+                    this.autoPlayIndicator.style.opacity = '0.6';
+                });
+                
+                this.container.addEventListener('mouseleave', () => {
+                    this.startAutoPlay();
+                    this.autoPlayIndicator.style.opacity = '1';
+                });
+                
+                // Свайпы для мобильных устройств
+                this.addSwipeSupport();
+            }
+            
+            goToSlide(index) {
+                this.currentSlide = index;
+                this.updateSlider();
+            }
+            
+            next() {
+                this.currentSlide = (this.currentSlide + 1) % this.slideCount;
+                this.updateSlider();
+            }
+            
+            prev() {
+                this.currentSlide = (this.currentSlide - 1 + this.slideCount) % this.slideCount;
+                this.updateSlider();
+            }
+            
+            updateSlider() {
+                const translateX = -this.currentSlide * 100;
+                this.slider.style.transform = `translateX(${translateX}%)`;
+                
+                // Обновление активной точки
+                this.dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === this.currentSlide);
+                });
+            }
+            
+            startAutoPlay() {
+                this.stopAutoPlay();
+                this.isAutoPlaying = true;
+                this.autoPlayInterval = setInterval(() => {
+                    this.next();
+                }, this.autoPlayDelay);
+                
+                this.autoPlayIndicator.style.display = 'flex';
+            }
+            
+            stopAutoPlay() {
+                if (this.autoPlayInterval) {
+                    clearInterval(this.autoPlayInterval);
+                    this.autoPlayInterval = null;
+                }
+                this.isAutoPlaying = false;
+            }
+            
+            restartAutoPlay() {
+                setTimeout(() => {
+                    if (!this.isAutoPlaying) {
+                        this.startAutoPlay();
+                    }
+                }, 5000);
+            }
+            
+            addSwipeSupport() {
+                let startX = 0;
+                let endX = 0;
+                
+                this.container.addEventListener('touchstart', (e) => {
+                    startX = e.touches[0].clientX;
+                    this.stopAutoPlay();
+                });
+                
+                this.container.addEventListener('touchend', (e) => {
+                    endX = e.changedTouches[0].clientX;
+                    this.handleSwipe(startX, endX);
+                    this.restartAutoPlay();
+                });
+            }
+            
+            handleSwipe(startX, endX) {
+                const diff = startX - endX;
+                const swipeThreshold = 50;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        this.next();
+                    } else {
+                        this.prev();
+                    }
+                }
+            }
+        }
+        
+        // Инициализация слайдера при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            const sliderContainer = document.querySelector('.slider-container');
+            new AutoSlider(sliderContainer);
+        });
+
+        // Дополнительно: перезапуск автопрокрутки при возврате на вкладку
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                const sliderContainer = document.querySelector('.slider-container');
+                if (sliderContainer && sliderContainer._sliderInstance) {
+                    sliderContainer._sliderInstance.startAutoPlay();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
